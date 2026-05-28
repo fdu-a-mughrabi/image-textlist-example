@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Profile Bubble Editor</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 40px;
+    }
+
+    h1 {
+      margin-bottom: 24px;
+    }
+
+    .controls {
+      position: fixed;
+      right: 20px;
+      top: 20px;
+      background: white;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+      width: 230px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #0057cc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    label {
+      font-size: 14px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 14px;
+    }
+
+    .profile {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .bubble {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      background: #ddd;
+      flex-shrink: 0;
+    }
+
+    .bubble img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .profile-text h3 {
+      margin: 0 0 8px;
+      color: #0047b3;
+    }
+
+    .profile-text p {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .editor-controls {
+      width: 140px;
+      margin-top: 12px;
+    }
+
+    .editor-controls label {
+      font-size: 12px;
+    }
+
+    .editor-controls input {
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Graduate and Professional Certificates</h1>
+
+  <div class="controls">
+    <button onclick="addProfile()">+ Add Person</button>
+
+    <label>Bubble Size</label>
+    <select onchange="resizeBubbles(this.value)">
+      <option value="100">Small</option>
+      <option value="140" selected>Medium</option>
+      <option value="180">Large</option>
+    </select>
+  </div>
+
+  <div id="profiles"></div>
+
+  <script>
+    const stockImage =
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&q=80";
+
+    function updateImage(profile) {
+      const img = profile.querySelector("img");
+      const zoom = profile.querySelector(".zoom").value;
+
+      img.style.transform =
+        `translate(-50%, -50%) scale(${zoom})`;
+    }
+
+    function addProfile() {
+      const profile = document.createElement("div");
+      profile.className = "profile";
+
+      profile.innerHTML = `
+    <div>
+      <div class="bubble">
+        <img src="${stockImage}" alt="Profile photo">
+      </div>
+
+      <div class="editor-controls">
+        <label>Zoom</label>
+        <input class="zoom" type="range" min="0.5" max="2.5" step="0.05" value="1">
+      </div>
+    </div>
+
+    <div class="profile-text" contenteditable="true">
+      <h3>Lorem Ipsum Name</h3>
+      <p>
+        Chief of Department / Emergency Coordinator<br>
+        Lorem Ipsum Fire Department<br>
+        Certificate Program 2024
+      </p>
+    </div>
+  `;
+
+      profile.querySelector(".zoom")
+        .addEventListener("input", () => updateImage(profile));
+
+      document.getElementById("profiles").appendChild(profile);
+
+      updateImage(profile);
+
+      resizeBubbles(document.querySelector("select").value);
+    }
+
+    function resizeBubbles(size) {
+      document.querySelectorAll(".bubble").forEach(bubble => {
+        bubble.style.width = size + "px";
+        bubble.style.height = size + "px";
+      });
+
+      document.querySelectorAll(".editor-controls").forEach(control => {
+        control.style.width = size + "px";
+      });
+    }
+
+    addProfile();
+    addProfile();
+    addProfile();
+  </script>
+
+</body>
+
+</html>
